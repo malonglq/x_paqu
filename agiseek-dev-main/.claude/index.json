@@ -1,0 +1,162 @@
+{
+  "scan_timestamp": "2025-09-13T22:58:44+08:00",
+  "project_name": "AgiSeek Twitter数据抓取与分析系统",
+  "project_path": "/Users/liuqiang/code/8_x/agiseek-dev-main",
+  "scan_coverage": {
+    "total_files": 21,
+    "scanned_files": 21,
+    "coverage_percentage": 100,
+    "ignored_files": 0,
+    "large_files_skipped": 0
+  },
+  "modules": [
+    {
+      "name": "crawlcontent.py",
+      "path": "/Users/liuqiang/code/8_x/agiseek-dev-main/crawlcontent.py",
+      "type": "crawler",
+      "primary_function": "Twitter内容抓取",
+      "dependencies": ["playwright", "mysql-connector-python", "APScheduler"],
+      "has_tests": false,
+      "has_docs": true,
+      "entry_points": ["main()"],
+      "status": "active"
+    },
+    {
+      "name": "getxurl.py",
+      "path": "/Users/liuqiang/code/8_x/agiseek-dev-main/getxurl.py",
+      "type": "crawler",
+      "primary_function": "Twitter链接获取",
+      "dependencies": ["playwright", "mysql-connector-python", "multiprocessing"],
+      "has_tests": false,
+      "has_docs": true,
+      "entry_points": ["main()"],
+      "status": "active"
+    },
+    {
+      "name": "followpeople.py",
+      "path": "/Users/liuqiang/code/8_x/agiseek-dev-main/followpeople.py",
+      "type": "crawler",
+      "primary_function": "关注人员管理",
+      "dependencies": ["playwright", "openai", "mysql-connector-python"],
+      "has_tests": false,
+      "has_docs": true,
+      "entry_points": ["main()"],
+      "status": "active"
+    },
+    {
+      "name": "contentsummary.py",
+      "path": "/Users/liuqiang/code/8_x/agiseek-dev-main/contentsummary.py",
+      "type": "processor",
+      "primary_function": "AI内容摘要",
+      "dependencies": ["openai", "mysql-connector-python", "APScheduler"],
+      "has_tests": false,
+      "has_docs": true,
+      "entry_points": ["main()"],
+      "status": "active"
+    },
+    {
+      "name": "contentfilter.py",
+      "path": "/Users/liuqiang/code/8_x/agiseek-dev-main/contentfilter.py",
+      "type": "processor",
+      "primary_function": "内容过滤筛选",
+      "dependencies": ["openai", "mysql-connector-python", "APScheduler"],
+      "has_tests": false,
+      "has_docs": true,
+      "entry_points": ["main()"],
+      "status": "active"
+    },
+    {
+      "name": "sendmessage.py",
+      "path": "/Users/liuqiang/code/8_x/agiseek-dev-main/sendmessage.py",
+      "type": "notifier",
+      "primary_function": "微信文本推送",
+      "dependencies": ["httpx", "mysql-connector-python", "APScheduler"],
+      "has_tests": false,
+      "has_docs": true,
+      "entry_points": ["main()"],
+      "status": "active"
+    },
+    {
+      "name": "sendmessagelink.py",
+      "path": "/Users/liuqiang/code/8_x/agiseek-dev-main/sendmessagelink.py",
+      "type": "notifier",
+      "primary_function": "微信链接推送",
+      "dependencies": ["httpx", "mysql-connector-python", "APScheduler"],
+      "has_tests": false,
+      "has_docs": true,
+      "entry_points": ["main()"],
+      "status": "active"
+    }
+  ],
+  "configuration": {
+    "database": {
+      "type": "MySQL",
+      "config_file": "env.txt",
+      "status": "configured"
+    },
+    "apis": {
+      "openai": "required",
+      "wechat": "required",
+      "twitter": "integrated"
+    },
+    "dependencies": {
+      "python_version": "3.x",
+      "requirements_file": "requirements.txt",
+      "total_packages": 30,
+      "status": "defined"
+    }
+  },
+  "data_files": {
+    "usernames_file": "twitter_usernames.txt",
+    "data_files_count": 11,
+    "data_files_pattern": "twitter_data_*.jsonl",
+    "estimated_users": 4825
+  },
+  "coverage_gaps": [
+    {
+      "type": "tests",
+      "description": "缺少单元测试和集成测试",
+      "impact": "medium",
+      "recommendation": "建议添加pytest测试框架"
+    },
+    {
+      "type": "documentation",
+      "description": "缺少API文档和部署指南",
+      "impact": "low",
+      "recommendation": "建议生成API文档和部署说明"
+    },
+    {
+      "type": "monitoring",
+      "description": "缺少系统监控和告警机制",
+      "impact": "medium",
+      "recommendation": "建议集成Prometheus监控"
+    }
+  ],
+  "next_scan_suggestions": [
+    {
+      "priority": "high",
+      "area": "数据库结构分析",
+      "description": "深入分析MySQL数据库表结构和关系",
+      "files_to_scan": ["env.txt", "数据库连接代码"]
+    },
+    {
+      "priority": "medium",
+      "area": "配置管理优化",
+      "description": "完善配置文件管理和环境变量处理",
+      "files_to_scan": ["*.py", "env.txt"]
+    },
+    {
+      "priority": "low",
+      "area": "性能优化分析",
+      "description": "分析系统性能瓶颈和优化点",
+      "files_to_scan": ["*.py", "requirements.txt"]
+    }
+  ],
+  "scan_metadata": {
+    "scan_type": "full",
+    "scan_duration_minutes": 5,
+    "scanner_version": "adaptive-v1",
+    "truncated": false,
+    "notes": "成功完成所有模块的扫描和文档生成"
+  }
+}
